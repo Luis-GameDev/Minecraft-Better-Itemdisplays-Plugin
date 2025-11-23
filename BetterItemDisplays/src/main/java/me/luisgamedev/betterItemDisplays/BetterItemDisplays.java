@@ -17,8 +17,9 @@ public class BetterItemDisplays extends JavaPlugin {
         languageManager = new LanguageManager(this);
 
         if (getCommand("display") != null) {
-            getCommand("display").setExecutor(new DisplayCommand());
-            getCommand("display").setTabCompleter(new DisplayCommand());
+            DisplayCommand displayCommand = new DisplayCommand(getLang());
+            getCommand("display").setExecutor(displayCommand);
+            getCommand("display").setTabCompleter(displayCommand);
         }
     }
 
@@ -27,6 +28,9 @@ public class BetterItemDisplays extends JavaPlugin {
     }
 
     public LanguageManager getLang() {
+        if (languageManager == null) {
+            languageManager = new LanguageManager(this);
+        }
         return languageManager;
     }
 
