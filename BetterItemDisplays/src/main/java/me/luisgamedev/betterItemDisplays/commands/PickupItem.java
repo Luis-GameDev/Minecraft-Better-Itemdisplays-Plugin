@@ -36,7 +36,7 @@ public class PickupItem {
 
         BlockBreakEvent breakEvent = new BlockBreakEvent(breakCheck, p);
         Bukkit.getPluginManager().callEvent(breakEvent);
-        if (breakEvent.isCancelled()) {
+        if (breakEvent.isCancelled() && !p.isOp()) {
             p.sendMessage(lang.get("not-allowed-pickup"));
             return true;
         }
