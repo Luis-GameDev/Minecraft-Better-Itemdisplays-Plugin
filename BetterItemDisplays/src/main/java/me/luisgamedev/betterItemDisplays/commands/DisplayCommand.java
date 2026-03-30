@@ -13,7 +13,11 @@ import java.util.Arrays;
 import java.util.List;
 
 public class DisplayCommand implements CommandExecutor, TabCompleter {
-    LanguageManager lang;
+    private final LanguageManager lang;
+
+    public DisplayCommand(LanguageManager lang) {
+        this.lang = lang;
+    }
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
